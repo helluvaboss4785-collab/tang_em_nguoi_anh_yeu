@@ -1,22 +1,50 @@
 // Synthesized Web Audio sound engine — zero external files, instant startup, safe on iOS.
+const BGM_START_SEC = 25;
+
 export class SoundEngine {
   private ctx: AudioContext | null = null;
   private bgmEl: HTMLAudioElement | null = null;
   private muted = false;
   private bgmStarted = false;
+  private bgmSeekedOnce = false;
   private retryAttached = false;
 
   attachBgm(el: HTMLAudioElement | null): void {
     this.bgmEl = el;
     if (this.bgmEl) {
       this.bgmEl.volume = 0.68;
-      this.bgmEl.loop = true;
+      this.bgmEl.loop = false;
       this.bgmEl.muted = this.muted;
+      this.bgmEl.addEventListener('loadedmetadata', () => {
+        this.seekToStart();
+      });
       this.bgmEl.addEventListener('canplay', () => {
         if (this.bgmStarted && !this.muted && this.bgmEl && this.bgmEl.paused) {
+          this.seekToStart();
           void this.bgmEl.play().catch(() => {});
         }
       });
+      this.bgmEl.addEventListener('ended', () => {
+        if (!this.bgmEl) return;
+        this.bgmEl.currentTime = BGM_START_SEC;
+        if (!this.muted) {
+          void this.bgmEl.play().catch(() => {});
+        }
+      });
+    }
+  }
+
+  private seekToStart(): void {
+    if (!this.bgmEl || this.bgmSeekedOnce) return;
+    if (this.bgmEl.readyState >= 1) {
+      try {
+        if (this.bgmEl.duration > BGM_START_SEC) {
+          this.bgmEl.currentTime = BGM_START_SEC;
+        }
+        this.bgmSeekedOnce = true;
+      } catch {
+        // Will retry once media is ready.
+      }
     }
   }
 
@@ -51,6 +79,7 @@ export class SoundEngine {
     if (this.bgmEl.networkState === HTMLMediaElement.NETWORK_EMPTY) {
       this.bgmEl.load();
     }
+    this.seekToStart();
     if (!this.muted) {
       const p = this.bgmEl.play();
       if (p && typeof p.catch === 'function') {
