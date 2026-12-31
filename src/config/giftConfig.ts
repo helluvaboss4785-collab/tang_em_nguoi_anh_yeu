@@ -2,7 +2,7 @@ import type { GiftConfig } from '../vision/types';
 
 export const DEFAULT_GIFT_CONFIG: GiftConfig = {
   toName: 'Ngô Khánh Quỳnh',
-  fromName: 'Anh',
+  fromName: 'An',
   year: 2027,
   startDate: '',
   headline: 'Chúc Mừng Năm Mới 2027',

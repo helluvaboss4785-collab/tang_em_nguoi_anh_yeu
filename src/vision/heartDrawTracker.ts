@@ -65,12 +65,13 @@ export class HeartDrawTracker {
   }
 
   start(): void {
-    this.phase = 'draw';
-    this.hitFlags = new Array(CHECKPOINT_COUNT).fill(false);
-    this.userPath = [];
+    this.rebuildGuide();
+    // Skip tracing: show the complete glowing heart immediately and ask the user to place their hand inside.
+    this.phase = 'center';
+    this.hitFlags = new Array(CHECKPOINT_COUNT).fill(true);
+    this.userPath = [...this.guidePoints, this.guidePoints[0]];
     this.centerHoldMs = 0;
     this.lastTickMs = 0;
-    this.rebuildGuide();
   }
 
   clearStrokeOnly(): void {

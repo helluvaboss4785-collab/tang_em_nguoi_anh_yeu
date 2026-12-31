@@ -778,7 +778,7 @@ export class ParticleEngine {
     this.pushBanner(msg, '', cx, Math.max(115, cy - 55), '#FFB7C5', 2.5);
   }
 
-  spawnILoveYouAurora(cx: number, cy: number, toName: string): void {
+  spawnILoveYouAurora(cx: number, cy: number): void {
     this.auroraLife = this.auroraMaxLife;
     this.spawnShell('heart', this.width * 0.3, this.height * 0.28, 0.95, true);
     this.queuedBursts.push({
@@ -789,7 +789,7 @@ export class ParticleEngine {
       scale: 0.95,
       launchRocket: false,
     });
-    this.spawnHeartBurst(cx, cy, 32, `Cảm ơn ${toName} nhiều nhé`);
+    this.spawnHeartBurst(cx, cy, 32, 'Cảm ơn em nhiều nhé');
   }
 
   spawnGrandFinale(year: number): void {
@@ -914,7 +914,7 @@ export class ParticleEngine {
         this.spawnHeartBurst(cx, cy, 24);
         break;
       case 'iloveyou':
-        this.spawnILoveYouAurora(cx, cy, gift.toName);
+        this.spawnILoveYouAurora(cx, cy);
         break;
       case 'fist_charge':
         this.spawnGrandFinale(gift.year);

@@ -294,16 +294,8 @@ function renderDemoButtons(): void {
       sound.unlock();
       selectedGuideGesture = id;
       if (id === 'index_point' && getRequiredGesture() === 'index_point') {
-        if (heartDraw.getPhase() === 'draw') {
-          const snap = heartDraw.completeDrawOutline();
-          sound.playLuckyChime();
-          particles.spawnHeartBurst(snap.center.x, snap.center.y, 14, 'Giờ đưa tay vào giữa trái tim nhé!');
-          missionName.textContent = 'Đưa tay vào giữa trái tim';
-          missionInstruction.textContent = 'Chạm / giữ chuột vào vòng tròn giữa trái tim (hoặc bấm nút 3 thêm lần nữa) để mở bước Bắn tim.';
-        } else {
-          const snap = heartDraw.completeCenterHold();
-          executeGesture('index_point', snap.center);
-        }
+        const snap = heartDraw.completeCenterHold();
+        executeGesture('index_point', snap.center);
         return;
       }
       executeGesture(id, { x: viewWidth * 0.5, y: viewHeight * 0.42 });
@@ -377,7 +369,7 @@ function executeGesture(id: GestureId, center: { x: number; y: number } | null):
     if (nextGesture) {
       selectedGuideGesture = nextGesture;
       if (nextGesture === 'index_point') {
-        showToast('Xong bước 2! Giờ vẽ theo viền trái tim bằng 1 ngón trỏ nhé.');
+        showToast('Xong bước 2! Giờ đưa tay vào vòng tròn giữa trái tim nhé.');
       } else if (nextGesture === 'pinch_heart') {
         showToast('Tuyệt! Giờ mới được Bắn tim — chụm ngón cái và ngón trỏ nhé.');
       } else if (nextGesture === 'two_hand_heart') {
