@@ -431,6 +431,7 @@ function enterHud(nextMode: 'camera' | 'demo'): void {
   renderMissionCard(selectedGuideGesture);
   updateProgressUI();
   startLoop();
+  sound.startBgm();
 
   // Gentle opening firework greeting.
   particles.spawnFireworkBurst(viewWidth * 0.5, viewHeight * 0.32, 0.9);

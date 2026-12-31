@@ -4,24 +4,60 @@ export class SoundEngine {
   private bgmEl: HTMLAudioElement | null = null;
   private muted = false;
   private bgmStarted = false;
+  private retryAttached = false;
 
   attachBgm(el: HTMLAudioElement | null): void {
     this.bgmEl = el;
     if (this.bgmEl) {
-      this.bgmEl.volume = 0.42;
+      this.bgmEl.volume = 0.68;
       this.bgmEl.loop = true;
       this.bgmEl.muted = this.muted;
+      this.bgmEl.addEventListener('canplay', () => {
+        if (this.bgmStarted && !this.muted && this.bgmEl && this.bgmEl.paused) {
+          void this.bgmEl.play().catch(() => {});
+        }
+      });
     }
+  }
+
+  private attachGestureRetry(): void {
+    if (this.retryAttached || typeof window === 'undefined') return;
+    this.retryAttached = true;
+    const retry = () => {
+      if (this.bgmStarted && !this.muted && this.bgmEl && this.bgmEl.paused) {
+        void this.bgmEl.play().catch(() => {});
+      }
+      if (this.bgmEl && !this.bgmEl.paused) {
+        window.removeEventListener('pointerdown', retry);
+        window.removeEventListener('touchstart', retry);
+        window.removeEventListener('keydown', retry);
+        this.retryAttached = false;
+      }
+    };
+    window.addEventListener('pointerdown', retry, { passive: true });
+    window.addEventListener('touchstart', retry, { passive: true });
+    window.addEventListener('keydown', retry, { passive: true });
+  }
+
+  isBgmPlaying(): boolean {
+    return Boolean(this.bgmEl && !this.bgmEl.paused && !this.bgmEl.muted);
   }
 
   startBgm(): void {
     if (!this.bgmEl) return;
     this.bgmStarted = true;
     this.bgmEl.muted = this.muted;
+    this.bgmEl.volume = 0.68;
+    if (this.bgmEl.networkState === HTMLMediaElement.NETWORK_EMPTY) {
+      this.bgmEl.load();
+    }
     if (!this.muted) {
-      void this.bgmEl.play().catch(() => {
-        // Autoplay may still be blocked until next gesture; safe to ignore.
-      });
+      const p = this.bgmEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          this.attachGestureRetry();
+        });
+      }
     }
   }
 
@@ -35,13 +71,20 @@ export class SoundEngine {
       this.bgmEl.muted = muted;
       if (muted) {
         this.bgmEl.pause();
-      } else if (this.bgmStarted) {
-        void this.bgmEl.play().catch(() => {});
+      } else {
+        this.bgmStarted = true;
+        void this.bgmEl.play().catch(() => {
+          this.attachGestureRetry();
+        });
       }
     }
   }
 
   toggleMute(): boolean {
+    if (!this.muted && !this.isBgmPlaying()) {
+      this.startBgm();
+      return false;
+    }
     this.setMuted(!this.muted);
     return this.muted;
   }
