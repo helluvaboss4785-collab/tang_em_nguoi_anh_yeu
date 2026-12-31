@@ -8,7 +8,7 @@ export const DEFAULT_GIFT_CONFIG: GiftConfig = {
   headline: 'Chúc Mừng Năm Mới 2027',
   letterTitle: 'Chúc Quỳnh năm 2027 thật vui',
   letterBody:
-    'Năm cũ qua rồi, anh làm cái trang nhỏ này để gửi vài lời chúc cho em.\n\nSang 2027, anh mong em luôn khỏe, ngủ đủ giấc, bớt áp lực chuyện học hành và lúc nào cũng thấy thoải mái với những gì mình làm. Có chuyện gì vui hay mệt thì cứ kể anh nghe.\n\nCảm ơn em đã đi cùng anh thời gian qua. Mong năm mới hai đứa lại có thêm nhiều kỉ niệm vui với nhau.',
+    'Năm cũ đã qua, anh làm trang nhỏ này với mong muốn đc gửi một vài lời chúc đến cho em vào thời điểm chuyển mình của thời gian này.\n\nSang 2027, anh mong em luôn được khỏe mạnh, luôn ngủ đủ giấc, giảm bớt được áp lực trong chuyện học hành và lúc nào cũng được thấy em được thoải mái và hạnh phúc với những gì mình làm. Mong sang năm, dù chuyện vui hay chuyện buồn đi chăng nữa, nếu vui thì để anh vui chung, nếu buồn thì hãy san sẻ bớt với anh nhé!\n\nCảm ơn em đã đi cùng anh suốt thời gian qua. Mong năm mới hai đứa lại có nhiều kỉ niệm vui với nhau nhé! Anh yêu em và chỉ riêng mình em thôi đó! 💓🐮',
   wishes: [
     'Chúc em năm 2027 sức khỏe tốt, ngủ ngon và gặp nhiều chuyện vui.',
     'Mong mọi kế hoạch em đặt ra đều làm được thuận lợi.',

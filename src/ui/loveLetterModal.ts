@@ -409,7 +409,7 @@ export class LoveLetterModal {
               <span></span><i>✦</i><span></span>
             </div>
 
-            <div class="letter-salutation">Chào ${escapeHtml(gift.toName)},</div>
+            <div class="letter-salutation">${gift.toName === 'Ngô Khánh Quỳnh' ? 'Gửi Bắp yêu của anh,' : `Gửi ${escapeHtml(gift.toName)},`}</div>
             <div class="letter-body">${paragraphs}</div>
 
             <div class="letter-divider" aria-hidden="true">

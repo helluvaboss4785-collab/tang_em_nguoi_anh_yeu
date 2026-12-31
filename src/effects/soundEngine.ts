@@ -1,7 +1,29 @@
 // Synthesized Web Audio sound engine — zero external files, instant startup, safe on iOS.
 export class SoundEngine {
   private ctx: AudioContext | null = null;
+  private bgmEl: HTMLAudioElement | null = null;
   private muted = false;
+  private bgmStarted = false;
+
+  attachBgm(el: HTMLAudioElement | null): void {
+    this.bgmEl = el;
+    if (this.bgmEl) {
+      this.bgmEl.volume = 0.42;
+      this.bgmEl.loop = true;
+      this.bgmEl.muted = this.muted;
+    }
+  }
+
+  startBgm(): void {
+    if (!this.bgmEl) return;
+    this.bgmStarted = true;
+    this.bgmEl.muted = this.muted;
+    if (!this.muted) {
+      void this.bgmEl.play().catch(() => {
+        // Autoplay may still be blocked until next gesture; safe to ignore.
+      });
+    }
+  }
 
   isMuted(): boolean {
     return this.muted;
@@ -9,10 +31,18 @@ export class SoundEngine {
 
   setMuted(muted: boolean): void {
     this.muted = muted;
+    if (this.bgmEl) {
+      this.bgmEl.muted = muted;
+      if (muted) {
+        this.bgmEl.pause();
+      } else if (this.bgmStarted) {
+        void this.bgmEl.play().catch(() => {});
+      }
+    }
   }
 
   toggleMute(): boolean {
-    this.muted = !this.muted;
+    this.setMuted(!this.muted);
     return this.muted;
   }
 

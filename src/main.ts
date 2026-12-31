@@ -94,6 +94,7 @@ const teleBright = document.getElementById('tele-bright') as HTMLElement;
 
 // Services
 const sound = new SoundEngine();
+sound.attachBgm(document.getElementById('bgm-audio') as HTMLAudioElement | null);
 const perf = new PerfManager((tierCfg) => {
   particles.setCapacity(tierCfg.maxParticles, tierCfg.sparklerPoints);
   resizeCanvas();
@@ -443,6 +444,7 @@ function enterHud(nextMode: 'camera' | 'demo'): void {
 
 async function startCameraMode(): Promise<void> {
   sound.unlock();
+  sound.startBgm();
   cameraErrorEl.classList.add('hidden');
   loadingStatusEl.classList.remove('hidden');
   loadingStatusEl.textContent = 'Đang xin quyền truy cập camera...';
@@ -514,6 +516,7 @@ async function startCameraMode(): Promise<void> {
 
 function startDemoMode(): void {
   sound.unlock();
+  sound.startBgm();
   stopCamera();
   classifier.reset();
   cachedHands = [];
