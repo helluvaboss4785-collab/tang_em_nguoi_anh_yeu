@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#3B1020"/>
+      <stop offset="100%" stop-color="#0B0914"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0C4"/>
+      <stop offset="55%" stop-color="#F5D08A"/>
+      <stop offset="100%" stop-color="#D4943A"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7B95"/>
+      <stop offset="100%" stop-color="#C81D3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <g stroke="url(#gold)" stroke-width="2" stroke-linecap="round" opacity="0.9">
+    <line x1="32" y1="7" x2="32" y2="13"/>
+    <line x1="12" y1="16" x2="16" y2="20"/>
+    <line x1="52" y1="16" x2="48" y2="20"/>
+    <line x1="8" y1="34" x2="13" y2="34"/>
+    <line x1="56" y1="34" x2="51" y2="34"/>
+  </g>
+  <circle cx="19" cy="12" r="1.8" fill="#FFF0C4"/>
+  <circle cx="46" cy="11" r="1.6" fill="#FFB7C5"/>
+  <path d="M32 51C32 51 14 39.2 14 27.6C14 21.8 18.4 17.5 23.8 17.5C27.2 17.5 30.1 19.3 32 22.1C33.9 19.3 36.8 17.5 40.2 17.5C45.6 17.5 50 21.8 50 27.6C50 39.2 32 51 32 51Z" fill="url(#heart)" stroke="url(#gold)" stroke-width="1.8"/>
+  <circle cx="24" cy="26" r="2.6" fill="#FFF7EC" opacity="0.5"/>
+</svg>

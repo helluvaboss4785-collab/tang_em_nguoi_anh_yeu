@@ -1,0 +1,26 @@
+{
+  "name": "new-year-hand-magic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Chúc Mừng Năm Mới 2027 - Ứng dụng theo dõi cử động bàn tay & từng ngón tay bằng MediaPipe + OpenCV",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "setup-assets": "node scripts/setup-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify:e2e": "node scripts/verify-e2e.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.22-rc.20250304",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

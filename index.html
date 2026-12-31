@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0B0914" />
+    <meta name="description" content="Chúc Mừng Năm Mới 2027 — Trải nghiệm tương tác cử động bàn tay & từng ngón tay theo từng bước bằng MediaPipe và OpenCV." />
+    <title>Chúc Mừng Năm Mới 2027</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-root">
+      <div class="stage-bg" aria-hidden="true"></div>
+
+      <video
+        id="camera-video"
+        class="camera-video hidden"
+        autoplay
+        playsinline
+        muted
+        disablepictureinpicture
+      ></video>
+
+      <canvas id="fx-canvas" class="fx-canvas" aria-label="Khung hiệu ứng pháo hoa và theo dõi bàn tay"></canvas>
+
+      <!-- Top compact HUD -->
+      <header id="hud-top" class="hud-top hidden">
+        <div class="hud-brand">
+          <div class="hud-title" id="hud-title">Năm Mới <span class="hud-year-badge" id="hud-year">2027</span></div>
+          <div class="hud-subtitle" id="hud-subtitle">Gửi Ngô Khánh Quỳnh</div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="pill-btn progress-pill" id="btn-open-letter" title="Tiến độ mở thư tình">
+            <span id="progress-text">0/7</span>
+            <span class="progress-label">Thư Tình</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-guide" title="Bảng hướng dẫn cử chỉ" aria-label="Bảng hướng dẫn cử chỉ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-photo" title="Chụp ảnh kỷ niệm" aria-label="Chụp ảnh kỷ niệm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-sound" title="Bật/tắt âm thanh" aria-label="Bật tắt âm thanh">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-settings" title="Cài đặt hiệu năng & OpenCV" aria-label="Cài đặt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button type="button" class="icon-btn share-btn" id="btn-share-top" title="Tạo link gửi người yêu" aria-label="Tạo link gửi người yêu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Low-light warning toast pill -->
+      <div id="low-light-pill" class="low-light-pill hidden">
+        Phòng hơi tối — tăng sáng màn hình hoặc bật <strong>Tăng sáng</strong> trong Cài đặt nhé
+      </div>
+
+      <!-- Optional telemetry / OpenCV panel -->
+      <aside id="settings-panel" class="settings-panel hidden" aria-label="Cài đặt MediaPipe và OpenCV">
+        <div class="settings-head">
+          <span>Cài đặt &amp; Thông số Vision</span>
+          <button type="button" class="panel-close" id="settings-close" aria-label="Đóng cài đặt">×</button>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="tele-item">
+            <span class="tele-label">FPS</span>
+            <strong id="tele-fps">--</strong>
+          </div>
+          <div class="tele-item">
+            <span class="tele-label">MediaPipe</span>
+            <strong id="tele-delegate">--</strong>
+          </div>
+          <div class="tele-item">
+            <span class="tele-label">OpenCV</span>
+            <strong id="tele-opencv">Đang chờ</strong>
+          </div>
+          <div class="tele-item">
+            <span class="tele-label">Ánh sáng</span>
+            <strong id="tele-bright">--</strong>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <label for="tier-select">Mức hiệu năng</label>
+          <select id="tier-select">
+            <option value="auto">Tự động (Khuyên dùng)</option>
+            <option value="high">Cao (Sắc nét)</option>
+            <option value="medium">Trung bình (Cân bằng)</option>
+            <option value="low">Nhẹ (Siêu mượt)</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <label for="delegate-select">Xử lý MediaPipe</label>
+          <select id="delegate-select">
+            <option value="GPU">Tự động (GPU)</option>
+            <option value="CPU">CPU ổn định</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <label for="hand-style-select">Khung nhận diện tay</label>
+          <select id="hand-style-select">
+            <option value="celestial">Thiên Hà Ánh Kim</option>
+            <option value="blossom">Hoa Đào Ánh Sáng</option>
+            <option value="minimal">Tối Giản (Siêu nhẹ)</option>
+          </select>
+        </div>
+
+        <label class="toggle-row">
+          <span>Hiển thị khung xương bàn tay</span>
+          <input type="checkbox" id="toggle-skeleton" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Lớp viền vàng OpenCV Canny</span>
+          <input type="checkbox" id="toggle-opencv-edges" />
+        </label>
+        <label class="toggle-row">
+          <span>Tự động tăng sáng khi thiếu sáng</span>
+          <input type="checkbox" id="toggle-lowlight-boost" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Hiện bảng thông số FPS</span>
+          <input type="checkbox" id="toggle-fps-pill" />
+        </label>
+
+        <div class="settings-footer-actions">
+          <button type="button" class="btn-ghost-sm" id="btn-reset-steps">Làm lại từ bước 1</button>
+          <button type="button" class="btn-ghost-sm" id="btn-switch-mode">Đổi Camera / Demo</button>
+          <button type="button" class="btn-ghost-sm" id="btn-share-settings">Tạo Link Quà</button>
+        </div>
+      </aside>
+
+      <!-- Mini floating FPS pill (opt-in) -->
+      <div id="fps-mini-pill" class="fps-mini-pill hidden">60 FPS • MediaPipe</div>
+
+      <!-- Subtle live hand-tracking status badge -->
+      <div id="hand-status-pill" class="hand-status-pill hidden" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="hand-status-text">Đang tìm bàn tay...</span>
+      </div>
+
+      <!-- Bottom guided mission bar + live finger states -->
+      <section id="hud-bottom" class="hud-bottom hidden">
+        <div class="demo-bar hidden" id="demo-bar" aria-label="Thử cử chỉ theo thứ tự trong chế độ Demo">
+          <span class="demo-bar-label">Làm theo thứ tự từ bước 1 đến bước 7 để mở thư:</span>
+          <div class="demo-buttons" id="demo-buttons"></div>
+        </div>
+
+        <div class="mission-card" id="mission-card">
+          <div class="mission-icon" id="mission-icon"></div>
+          <div class="mission-copy">
+            <div class="mission-top">
+              <span class="mission-step" id="mission-step">Bước 1/7</span>
+              <strong id="mission-name">Xòe 5 ngón tay</strong>
+            </div>
+            <p id="mission-instruction">Đưa bàn tay trước camera, xòe rộng cả 5 ngón tay và giữ khoảng 0.5 giây.</p>
+          </div>
+          <div class="finger-status" id="finger-status" aria-label="Trạng thái 5 ngón tay">
+            <span class="finger-chip" data-finger="thumb">Cái</span>
+            <span class="finger-chip" data-finger="index">Trỏ</span>
+            <span class="finger-chip" data-finger="middle">Giữa</span>
+            <span class="finger-chip" data-finger="ring">Áp</span>
+            <span class="finger-chip" data-finger="pinky">Út</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible 7-gesture guide drawer -->
+      <aside id="guide-drawer" class="guide-drawer hidden" aria-label="Hướng dẫn 7 thao tác bàn tay">
+        <div class="guide-head">
+          <div>
+            <h3>Thứ tự 7 cử chỉ</h3>
+            <p>Hoàn thành từng bước theo đúng thứ tự để mở bước tiếp theo.</p>
+          </div>
+          <button type="button" class="panel-close" id="guide-close" aria-label="Đóng hướng dẫn">×</button>
+        </div>
+        <div class="guide-list" id="guide-list"></div>
+      </aside>
+
+      <!-- Welcome / Entrance Screen -->
+      <main id="welcome-screen" class="welcome-screen">
+        <div class="welcome-card">
+          <div class="welcome-badge">
+            <span class="badge-dot"></span>
+            <span id="welcome-badge-text">Quà đầu năm</span>
+          </div>
+          <h1 class="welcome-title" id="welcome-title">Chúc Mừng Năm Mới</h1>
+          <div class="welcome-year" id="welcome-year">2027</div>
+          <p class="welcome-to" id="welcome-to">Gửi <strong>Ngô Khánh Quỳnh</strong> từ <strong>Anh</strong></p>
+          <p class="welcome-desc">
+            Dùng bàn tay trước camera để lần lượt mở từng hiệu ứng: pháo hoa, mưa lì xì, vẽ sao và lá thư đầu năm.
+          </p>
+
+          <div class="welcome-steps">
+            <div class="w-step"><span>1</span> Bật camera hoặc thử Demo</div>
+            <div class="w-step"><span>2</span> Làm lần lượt từ bước 1 → 7</div>
+            <div class="w-step"><span>3</span> Mở thư chúc năm 2027</div>
+          </div>
+
+          <div id="camera-error" class="camera-error hidden"></div>
+          <div id="loading-status" class="loading-status hidden"></div>
+
+          <div class="welcome-actions">
+            <button type="button" class="btn-primary btn-lg" id="btn-start-camera">
+              Bắt Đầu Với Camera
+            </button>
+            <button type="button" class="btn-secondary btn-lg" id="btn-start-demo">
+              Thử Trước Không Cần Camera
+            </button>
+          </div>
+
+          <button type="button" class="welcome-share-link" id="btn-share-welcome">
+            Tùy chỉnh tên &amp; tạo link gửi người yêu
+          </button>
+
+          <p class="welcome-privacy">
+            Xử lý hoàn toàn trên thiết bị của bạn bằng MediaPipe &amp; OpenCV. Hình ảnh camera không gửi lên bất kỳ máy chủ nào.
+          </p>
+        </div>
+      </main>
+
+      <!-- Global toast -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
