@@ -272,7 +272,9 @@ async function main() {
     await client.eval(`document.querySelector('[data-demo-gesture="fist_charge"]')?.click()`);
     await sleep(220);
     await client.eval(`document.querySelector('[data-demo-gesture="two_hand_heart"]')?.click()`);
-    await sleep(1400);
+    await sleep(880);
+    await client.screenshot(path.join(artifactDir, 'e2e-letter-explosion.png'));
+    await sleep(750);
     const letterVisible = await client.eval(
       `document.querySelector('.letter-backdrop')?.classList.contains('is-visible')`,
     );

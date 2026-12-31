@@ -116,6 +116,10 @@ const opencv = new OpenCvAnalyzer();
 
 const letterModal = new LoveLetterModal(document.getElementById('app')!, {
   onSavePhoto: saveKeepsakePhoto,
+  onExplode: () => {
+    sound.playFirework(true);
+    sound.playCrackle();
+  },
   onClose: () => {
     particles.spawnFireworkBurst(viewWidth * 0.5, viewHeight * 0.28, 0.9);
   },
@@ -133,6 +137,7 @@ let viewWidth = window.innerWidth;
 let viewHeight = window.innerHeight;
 
 function showToast(message: string, durationMs = 2800): void {
+  if (letterModal.getOpenState()) return;
   toastEl.textContent = message;
   toastEl.classList.remove('hidden');
   window.clearTimeout(toastTimer);
