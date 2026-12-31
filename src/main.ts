@@ -61,7 +61,6 @@ const welcomeYear = document.getElementById('welcome-year') as HTMLElement;
 const welcomeTo = document.getElementById('welcome-to') as HTMLElement;
 const welcomeBadge = document.getElementById('welcome-badge-text') as HTMLElement;
 const cameraErrorEl = document.getElementById('camera-error') as HTMLElement;
-const loadingStatusEl = document.getElementById('loading-status') as HTMLElement;
 const progressBtn = document.getElementById('btn-open-letter') as HTMLButtonElement;
 const progressText = document.getElementById('progress-text') as HTMLElement;
 const demoBar = document.getElementById('demo-bar') as HTMLElement;
@@ -82,8 +81,6 @@ const delegateSelect = document.getElementById('delegate-select') as HTMLSelectE
 const handStyleSelect = document.getElementById('hand-style-select') as HTMLSelectElement;
 const toastEl = document.getElementById('toast') as HTMLElement;
 const btnStartCamera = document.getElementById('btn-start-camera') as HTMLButtonElement;
-const btnStartDemo = document.getElementById('btn-start-demo') as HTMLButtonElement;
-const btnShareWelcome = document.getElementById('btn-share-welcome') as HTMLButtonElement;
 const btnSoundOn = document.getElementById('icon-sound-on') as unknown as SVGElement;
 const btnSoundOff = document.getElementById('icon-sound-off') as unknown as SVGElement;
 
@@ -164,9 +161,6 @@ function applyGiftCopy(): void {
   welcomeTo.innerHTML = `Gửi <strong>${escapeText(giftConfig.toName)}</strong> từ <strong>${escapeText(giftConfig.fromName)}</strong>`;
   hudTitle.innerHTML = `Năm Mới <span class="hud-year-badge">${giftConfig.year}</span>`;
   hudSubtitle.textContent = `Gửi ${giftConfig.toName}`;
-  if (isPersonalized) {
-    btnShareWelcome.textContent = 'Tạo lại link khác để gửi tiếp';
-  }
 }
 
 function resizeCanvas(): void {
@@ -446,16 +440,13 @@ async function startCameraMode(): Promise<void> {
   sound.unlock();
   sound.startBgm();
   cameraErrorEl.classList.add('hidden');
-  loadingStatusEl.classList.remove('hidden');
-  loadingStatusEl.textContent = 'Đang xin quyền truy cập camera...';
   btnStartCamera.disabled = true;
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    loadingStatusEl.classList.add('hidden');
     btnStartCamera.disabled = false;
     cameraErrorEl.classList.remove('hidden');
     cameraErrorEl.textContent =
-      'Trình duyệt này chưa hỗ trợ camera (hoặc trang chưa chạy qua HTTPS). Bạn có thể bấm "Thử Trước Không Cần Camera" để trải nghiệm ngay.';
+      'Trình duyệt này chưa hỗ trợ camera (hoặc trang chưa chạy qua HTTPS). Hãy mở bằng Safari / Chrome nhé.';
     return;
   }
 
@@ -477,9 +468,6 @@ async function startCameraMode(): Promise<void> {
     videoEl.classList.remove('hidden');
 
     const usedDelegate = await tracker.init({
-      onStatus: (msg) => {
-        loadingStatusEl.textContent = msg;
-      },
       onDelegateFallback: (next) => {
         delegateSelect.value = next;
         showToast('Đã tự chuyển sang chế độ CPU để nhận diện bàn tay ổn định hơn.');
@@ -491,13 +479,11 @@ async function startCameraMode(): Promise<void> {
     // Load OpenCV.js asynchronously after camera & MediaPipe are already live.
     opencv.startLoading();
 
-    loadingStatusEl.classList.add('hidden');
     btnStartCamera.disabled = false;
     enterHud('camera');
     showToast('Camera đã sẵn sàng! Đưa tay lên trước ống kính nhé.');
   } catch (err) {
     stopCamera();
-    loadingStatusEl.classList.add('hidden');
     btnStartCamera.disabled = false;
     cameraErrorEl.classList.remove('hidden');
 
@@ -777,8 +763,6 @@ window.addEventListener('pointerup', () => {
 
 // UI Wiring
 btnStartCamera.addEventListener('click', () => void startCameraMode());
-btnStartDemo.addEventListener('click', () => startDemoMode());
-btnShareWelcome.addEventListener('click', () => shareStudio.open(giftConfig));
 document.getElementById('btn-share-top')?.addEventListener('click', () => shareStudio.open(giftConfig));
 document.getElementById('btn-share-settings')?.addEventListener('click', () => {
   settingsPanel.classList.add('hidden');
